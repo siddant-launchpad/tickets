@@ -33,3 +33,10 @@ def home():
         log_event("database unavailable", logging.ERROR, error=type(exc).__name__)
         raise HTTPException(503, "database unavailable") from exc
     return {"service": SERVICE, "visits": total}
+
+
+@app.get("/report")
+def report():
+    """How many tickets each person has closed, on average."""
+    closed, people = [], []
+    return {"service": SERVICE, "average": len(closed) / len(people)}
