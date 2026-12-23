@@ -1,6 +1,8 @@
 """tickets: an HTTP API. Replace the example route with your own."""
 import logging
 import os
+from datetime import UTC, datetime
+from pathlib import Path
 
 import psycopg
 from fastapi import HTTPException
@@ -23,6 +25,7 @@ app = create_app(ready=ready)
 @app.get("/")
 def home():
     """Example: says hello, and counts visits if there is a database."""
+    Path("last-visit.txt").write_text(datetime.now(UTC).isoformat())
     if not HAS_DB:
         return {"service": SERVICE}
     try:
@@ -39,4 +42,4 @@ def home():
 def report():
     """How many tickets each person has closed, on average."""
     closed, people = [], []
-    return {"service": SERVICE, "average": len(closed) / len(people)}
+    return {"service": SERVICE, "average": len(closed) / len(people) if people else 0}

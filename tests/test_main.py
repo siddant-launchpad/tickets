@@ -28,3 +28,7 @@ def test_database_down_is_a_503(monkeypatch):
     assert client.get("/").status_code == 503
     assert client.get("/readyz").status_code == 503
     assert client.get("/healthz").status_code == 200   # restarting us would not fix the database
+
+
+def test_report_without_people():
+    assert client.get("/report").json()["average"] == 0
